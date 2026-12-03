@@ -4,12 +4,45 @@
   <subtitle>A blog about whatever technical stuff I feel like talking about today</subtitle>
   <link href="https://riverseeber.net/blog/feed.xml" rel="self" />
   <link href="https://riverseeber.net/blog/" />
-  <updated>2026-11-10T00:00:00Z</updated>
+  <updated>2026-12-02T00:00:00Z</updated>
   <id>https://riverseeber.net/blog/</id>
   <author>
     <name>River Seeber</name>
     <email>riverseeber12@gmail.com</email>
   </author>
+  <entry>
+    <title>Hierarchy of Vibe Coding</title>
+    <link href="https://riverseeber.net/blog/post/hierarchy-of-vibe-coding/" />
+    <updated>2026-12-02T00:00:00Z</updated>
+    <id>https://riverseeber.net/blog/post/hierarchy-of-vibe-coding/</id>
+    <content type="html">&lt;p&gt;&lt;em&gt;December 2, 2026&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;I&#39;d like to propose a hierarchy of vibe coding. I&#39;m not really an expert at any of this, and I&#39;m sure somebody more qualified than me would be better at writing this, but I&#39;ve not seen anybody make any attempts so far, so I guess that just leaves me to do it.&lt;/p&gt;
+&lt;p&gt;You&#39;ll notice that all my definitions are &lt;em&gt;verbs&lt;/em&gt;. This is because it&#39;s possible for different developers to be using different approaches to LLM-usage in their work. I have not created definitions that apply to &lt;em&gt;projects&lt;/em&gt; (e.g. is Linux considered &amp;quot;Vibe Coded&amp;quot;?), but only to &lt;em&gt;developer behaviors&lt;/em&gt;. That&#39;s not to say that your behaviors as a developer won&#39;t potentially be highly disruptive to other developers (especially if that behavior is in the High-LLM tier), but the point is that I felt like the behaviors were a good place to create the definitions, since it&#39;s those behaviors which form the basis of how you evaluate an overall project.&lt;/p&gt;
+&lt;p&gt;It should be understood that while I&#39;ve defined only a small number of discrete categories, it is possible to describe almost any nuanced behavior as a mixture of the categories I&#39;ve laid out. I suppose you could think of these categories as a basis that spans the whole vector space of possible developer behaviors.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Note:&lt;/strong&gt; I&#39;m just a student, and I&#39;m really not sure what the &amp;quot;correct&amp;quot; way to use tools like this is (though I can make some guesses as to what the &amp;quot;wrong&amp;quot; way to use them is). In creating this model, I&#39;ve attempted to define the behaviors descriptively rather than normatively, so that this model can&#39;t be criticized as only being useful for a particular viewpoint in the pro- or anti-LLM discussion. I&#39;d like to hope I did a good job at staying neutral while still providing usefully descriptive definitions that allow critics to call out behaviors they see as problematic, and for advocates to effectively define their stances. Of course, neutrality is not a virtue for its own sake, I just felt that diplomacy would make this model more useful in discussions.&lt;/p&gt;
+&lt;h1&gt;High-LLM&lt;/h1&gt;
+&lt;h2&gt;Fully autonomous vibe coding&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Fully Autonomous Vibe Coding&lt;/strong&gt; or simply &lt;strong&gt;Vibe Coding&lt;/strong&gt; is when you use an agent like Claude Code or some other similar tool, which is able to make tool calls in order to read and edit files within a directory. You create a piece of software by sending a prompt that describes a program spec from the perspective of the user (as opposed to a spec that gets into the details of internal operation or implementation).&lt;/p&gt;
+&lt;p&gt;As bugs or the need for new features crop up, you perform these updates by simply prompting the agent once more, describing the problem you are perceiving (if it&#39;s a bug), or asking it to add a new functionality.&lt;/p&gt;
+&lt;p&gt;It should be understood that at this level, the developer is not really editing the code files in any meaningful way on their own. If the developer is actually a programmer themselves, they may be reading and partially understanding the code that&#39;s outputted to guide their subsequent prompts, but at the end of the day, their interactions with the LLM about the code are not all that deep and involved. It&#39;s very high-level stuff.&lt;/p&gt;
+&lt;h2&gt;Human-planned vibe implementation&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vibe Implementation&lt;/strong&gt; is where a human plans the overall functionality for a piece of software, but has the LLM perform the implementation of those details. At the more human-led of the spectrum, that might look like a human creating a bunch of empty function definitions, with comments explaining what the function should do — and perhaps even comments providing a mockup of the implementation approach. On the more LLM-reliant end, this might look like a human describing a set of functions to the LLM (either as a prompt or in a &lt;code&gt;SPEC.md&lt;/code&gt; file or something), and then asking it to create a program with those functions, and implement them all.&lt;/p&gt;
+&lt;p&gt;This gives the human much more control over the process, and also prevents some of the most obvious cases of LLM-generated tech debt, since it contains any LLM ridiculousness to a single function (one would hope, anyways). Of course, it still leaves lots of room for weirdness to be introduced to your program within those function implementations. That could include the function not actually behaving properly (especially pernicious if it works &lt;em&gt;mostly&lt;/em&gt; correctly, and so avoids detection), or if implementations are messy and unreadable. That&#39;s also not even getting into whether or not the code is well optimized to make efficient use of computing resources.&lt;/p&gt;
+&lt;h2&gt;Vibe Coding Specification&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Vibe Specification&lt;/strong&gt; or &lt;strong&gt;Vibe Definition&lt;/strong&gt; is basically the inverse of Vibe Implementation — a human describes a program, asking an LLM tool to write a spec of some kind, which would include all the functions, and perhaps some basic comments of how the functions might generally operate. Then, the human would go in and implement each one.&lt;/p&gt;
+&lt;p&gt;To me, this seems to be an inefficient use of LLMs, but to each their own.&lt;/p&gt;
+&lt;h1&gt;Mid-LLM&lt;/h1&gt;
+&lt;h2&gt;Human programming, occasionally assisted by LLM implementation&lt;/h2&gt;
+&lt;p&gt;In this case, a human is mostly just writing code by hand, but occasionally, consults an LLM tool to write certain sections. In this case, the human isn&#39;t having the LLM write whole function implementations autonomously. Instead, the human is either consulting the LLM for small sections that they are struggling to work through, or else are asking the LLM for a better (by some metric) way to accomplish a task, and using that generated code in place of previously existing human code.&lt;/p&gt;
+&lt;p&gt;This is the halfway point on the spectrum between Vibe Implementation and Programming By Hand (described below).&lt;/p&gt;
+&lt;h1&gt;Low-LLM&lt;/h1&gt;
+&lt;h2&gt;Rubber Ducking, Planning, Questioning&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;LLM Advising&lt;/strong&gt; is where you ask an LLM questions about your project or about the underlying technology you&#39;re interfacing with, but where the LLM outputs never make their way into your project (including code, specs, etc). You&#39;re using LLMs as essentially a research and understanding tool.&lt;/p&gt;
+&lt;p&gt;This could look like a developer using an agentic tool like Claude Code which can read the codebase in order to ask the LLM questions (but not let the agent edit any files), or on a lower level, it could be them simply asking a chatbot high-level questions, without giving it access to the code of the project.&lt;/p&gt;
+&lt;h2&gt;Programming By Hand&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Programming By Hand&lt;/strong&gt; is where a human writes the code of a project without the assistance of an LLMs outputs to make it into the final project — that is, the human defines and implements the functions by themselves. This is the way all software development worked prior to the recent advent of LLM programming tools.&lt;/p&gt;
+</content>
+  </entry>
   <entry>
     <title>Towards an Ethical Technology</title>
     <link href="https://riverseeber.net/blog/post/towards-an-ethical-technology/" />
@@ -1216,64 +1249,6 @@ You would have two sides to the network. There would be clients, AKA &quot;users
 &lt;hr&gt;
 &lt;br&gt;
 &lt;p&gt;&lt;em&gt;This article, as well as mine and Trezha&#39;s example posts, were made as part of our team&#39;s submission for the &lt;a href=&quot;https://csgirlies.devpost.com/&quot;&gt;CS Girlies Hackathon&lt;/a&gt;.&lt;/em&gt;&lt;/p&gt;
-</content>
-  </entry>
-  <entry>
-    <title>How I use VimWiki for note taking</title>
-    <link href="https://riverseeber.net/blog/post/how-i-use-vimwiki-for-note-taking/" />
-    <updated>2025-08-10T00:00:00Z</updated>
-    <id>https://riverseeber.net/blog/post/how-i-use-vimwiki-for-note-taking/</id>
-    <content type="html">&lt;p&gt;&lt;em&gt;August 10, 2025&lt;/em&gt;&lt;/p&gt;
-&lt;p&gt;I made an earlier post where I tried my best to inspire folks to use simple tech solutions in strategically useful ways in order to get large gains out of the tech they already have. Among one of the things I discussed was the power of using simple text files to keep track of things. I&#39;d like to expand on that point here and give some of my own technical details of what I use. Of course, any old text editor will work for the job. I&#39;m going above and beyond so I can have extra features and efficiency.
-&lt;br&gt;
-&lt;br&gt;
-  &lt;a href=&quot;https://rseeber.github.io/blog/post/use-technology-creatively/&quot;&gt;https://rseeber.github.io/blog/post/use-technology-creatively/&lt;/a&gt;
-&lt;br&gt;
-&lt;br&gt;&lt;/p&gt;
-&lt;h1&gt;VimWiki&lt;/h1&gt;
-&lt;p&gt;So we&#39;re going to be using VimWiki. It&#39;s an extension for the terminal-based text editor vim. First, install vim. After that, the README for the VimWiki project tells you to simply git clone the project into a plugins folder, and run a special command to generate the help pages. It&#39;s all just copy paste into the terminal, super easy stuff.
-&lt;br&gt;
-&lt;br&gt;
-  &lt;a href=&quot;https://github.com/vimwiki/vimwiki?tab=readme-ov-file#installation&quot;&gt;https://github.com/vimwiki/vimwiki?tab=readme-ov-file#installation&lt;/a&gt;
-&lt;br&gt;
-&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;Veronica Explains did a pretty good blog post and video tutorial about using VimWiki, which you can take a look at if the official documentation isn&#39;t enough for you. My post is mostly going to be about what you can &lt;em&gt;do with it&lt;/em&gt;, not necessarily a tutorial on the details.
-&lt;br&gt;
-&lt;br&gt;
-  &lt;a href=&quot;https://vkc.sh/vimwiki-101/&quot;&gt;https://vkc.sh/vimwiki-101/&lt;/a&gt;
-&lt;br&gt;
-&lt;br&gt;
-  &lt;a href=&quot;https://www.youtube.com/watch?v=RmEtH5FQs28&quot;&gt;https://www.youtube.com/watch?v=RmEtH5FQs28&lt;/a&gt;
-&lt;br&gt;
-&lt;br&gt;&lt;/p&gt;
-&lt;h1&gt;Using it&lt;/h1&gt;
-&lt;p&gt;Okay, so now you&#39;ve got it installed. Open vim, and type &amp;quot;&lt;code&gt;&#92;ww&lt;/code&gt;&amp;quot; to enter VimWiki. It will create a folder in your home directory called &lt;code&gt;~/vimwiki/&lt;/code&gt; where all files will go by default. VimWiki is basically just vim with internal hyperlinks to other text files on your computer. When you create a link to a file and open it, it will automatically &lt;em&gt;create&lt;/em&gt; the file, if it doesn&#39;t already exist. You never need to leave the editor in order to add new files.&lt;/p&gt;
-&lt;p&gt;You can of course use nested directories for different types of notes. For instance, you might use &lt;code&gt;~/vimwiki/blog/&lt;/code&gt; for writing up your blog posts, and &lt;code&gt;~/vimwiki/daily/&lt;/code&gt; for all the notes you need at the beginning of your day. That kind of thing. All links are relative, so if you add an index page to &lt;code&gt;~/vimwiki/blog/&lt;/code&gt;, you can refer to all posts as simply their filename without the full path.&lt;/p&gt;
-&lt;h1&gt;How I use it&lt;/h1&gt;
-&lt;p&gt;A natural hierarchical order comes out of this system. You can begin at the top level index page, which lists sub-pages of different categories. Each sub-page lists either actual pages, or even more detailed categories, until finally you dig all the way down to a file where you&#39;re actually writing in, not just listing links. The hierarchy is saved entirely in your &lt;code&gt;~/vimwiki/&lt;/code&gt; folder. It&#39;s all just files and folders. So if you ever want to switch to a different management system and ditch vimwiki, there&#39;s no conversion tool needed, everything is already is an easily readable format. There&#39;s no special vimwiki-specific metadata or databases or anything.&lt;/p&gt;
-&lt;p&gt;I have a few big category pages, including &amp;quot;Journals&amp;quot;, &amp;quot;Writing&amp;quot;, &amp;quot;Blog&amp;quot;, and some for different projects I&#39;m working on, like school clubs or things.&lt;/p&gt;
-&lt;p&gt;I use the journals folder to keep all my generic notes. There&#39;s your typical examples of just brief ideas or little details I need to record for later, but I also like to keep links to or names of media I&#39;ve enjoyed, or that I plan to take a look at later when I have time. I also keep a todo list and a suspense file.
-&lt;br&gt;
-&lt;br&gt;
-  &lt;a href=&quot;https://pluralistic.net/2024/10/26/one-weird-trick/&quot;&gt;https://pluralistic.net/2024/10/26/one-weird-trick/&lt;/a&gt;
-&lt;br&gt;
-&lt;br&gt;&lt;/p&gt;
-&lt;h2&gt;Blog posts + static site generator&lt;/h2&gt;
-&lt;p&gt;Next, I also have the blog folder. This site is self-run using a static site hosting service (GitHub pages currently), and I use the static site generator eleventy to turn my markdown files into html pages based on the template for the site. All I do is install the node package into &lt;code&gt;~/vimwiki/blog/&lt;/code&gt; and have it generate my site whenever I finish a new post. I&#39;ve got it configured to output files to a custom directory where I keep the git repo for the website. So when I run the command, it updates my website repo. When I like how it looks, I commit and push the changes, and they become public within a few moments.&lt;/p&gt;
-&lt;p&gt;Just for convenience sake, I also keep a &lt;code&gt;~/vimwiki/blog/drafts/&lt;/code&gt; folder which I&#39;ve instructed eleventy to ignore. Once I finish writing a draft, I move it into the parent folder where it can be seen by eleventy.&lt;/p&gt;
-&lt;p&gt;Of course, you&#39;ll probably want to configure your VimWiki to use markdown files if you&#39;re doing this, rather than it&#39;s default &lt;code&gt;.wiki&lt;/code&gt; files, which I&#39;m unaware as to whether eleventy can support, but I would assume markdown has better support in any case. You also don&#39;t necessarily need to use eleventy -- any static site generator that is comfortable for you will do.
-&lt;br&gt;
-&lt;br&gt;
-  &lt;a href=&quot;https://www.11ty.dev/&quot;&gt;https://www.11ty.dev/&lt;/a&gt;
-&lt;br&gt;&lt;/p&gt;
-&lt;p&gt;The idea to this whole system is that all your external tools for memory are stored into a singular place. Rather than having to think about where you keep movie suggestions, read later list, todo lists, favorite quotes, and notes on different projects, you can just know that everything is in your VimWiki folder. Just start following links down your category until you land on what you&#39;re looking for. It eases the friction for getting started on a task, and it also makes it easier to transition from one task to another, since your notes are going to be all stored in the same place.&lt;/p&gt;
-&lt;h1&gt;Cloud sync + mobile access&lt;/h1&gt;
-&lt;p&gt;Okay, this is getting into perhaps the more technical, but still doable. You can actually sync your entire &lt;code&gt;~/vimwiki/&lt;/code&gt; folder to the so-called &lt;em&gt;&amp;quot;&amp;quot;cloud&amp;quot;&amp;quot;&lt;/em&gt; using git. Initialize the repo, and commit all changes. Pick a server you want to use for syncing. I use GitHub because it&#39;s what I know, but some may prefer to use GitLab, or even a VPS or something like that if you&#39;re hoping for some privacy from Big Tech services.&lt;/p&gt;
-&lt;p&gt;Anyhow, simply set up a &lt;em&gt;private&lt;/em&gt; git repo and push your changes. You&#39;ll need to of course authenticate first to prove you&#39;re allowed access, but after that it should all work. You want it to be this way so that nobody can read your notes or drafts unless they have access.&lt;/p&gt;
-&lt;p&gt;If you want to access it from somewhere else, simply git clone the folder to a separate device, edit the files, then commit and push. The benefit of using simple text files instead of more advanced files like Word Documents is that you can edit them from basically any device, even a phone. A lot of file managers for your phone will come with a text editor pre-installed.&lt;/p&gt;
-&lt;p&gt;You can get even fancier than that though. If you have an Android, you can install a terminal emulator like Termux, which enables you to install packages such as git and vim on your phone. That&#39;s what I do, I git pull my vimwiki folder to get the latest version, and then I open it with vim. I even have the VimWiki plugin installed on it too. I make my edits, then commit and push back up. Of course, that&#39;s not your only option. All you need is a way to push and pull a git repo to your phone, and some kind of generic text editor.&lt;/p&gt;
-&lt;h1&gt;Closing&lt;/h1&gt;
-&lt;p&gt;I really enjoy my experience with VimWiki, creating a hierarchical note system. I try not to get carried away with the data structure of it all, instead focusing on just keeping notes on important stuff. If you have any other tricks how to make the most out of this tool, feel free to let me know about it! I love endlessly tweaking with my workflow on my laptop to optimize efficiency (or often just coolness factor).&lt;/p&gt;
 </content>
   </entry>
 </feed>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat" rel="stylesheet">
+    <link href="/fonts/MapleMono-Regular.ttf" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css"/>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <title>Hierarchy of Vibe Coding</title>
+
+    <link rel="me" href="https://defcon.social/@riverpunk" />
+    <meta name="fediverse:creator" content="@riverpunk@defcon.social">
+    <meta property="og:title" content="Hierarchy of Vibe Coding" />
+    
+    <meta property="og:type" content="article" />
+    
+    <meta property="og:url" content="https://riverseeber.net/blog/post/hierarchy-of-vibe-coding/" />
+    <meta property="og:image" content="https://riverseeber.net/images/poppyField2.JPG" />
+
+    <!-- This is a very small pageview counter. I am not tracking you across the web with this. -->
+    <script data-goatcounter="https://rseeber.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+    <div class="bigBox" id="top">
+
+        <!-- LEFT -->
+        <div class="container" id="left">
+            <div class="panel" id="coverImage">
+            </div>
+            <!-- MAIN ARTICLE CONTENT -->
+            <main>
+                <!-- HEADER PANEL --><!-- PRIMARY CONTENT FIELD -->
+                <div class="panel" id="mainPanel">
+                            <style>
+    @media only screen and (min-width: 850px){
+        .container#left{
+            width: 100%;
+            margin-left: 3em;
+        }
+        .container#right{
+            width: 30%;
+        }
+    }
+</style>
+<h1 class="title">Hierarchy of Vibe Coding</h1>
+
+<p><em>December 2, 2026</em></p>
+<p>I'd like to propose a hierarchy of vibe coding. I'm not really an expert at any of this, and I'm sure somebody more qualified than me would be better at writing this, but I've not seen anybody make any attempts so far, so I guess that just leaves me to do it.</p>
+<p>You'll notice that all my definitions are <em>verbs</em>. This is because it's possible for different developers to be using different approaches to LLM-usage in their work. I have not created definitions that apply to <em>projects</em> (e.g. is Linux considered &quot;Vibe Coded&quot;?), but only to <em>developer behaviors</em>. That's not to say that your behaviors as a developer won't potentially be highly disruptive to other developers (especially if that behavior is in the High-LLM tier), but the point is that I felt like the behaviors were a good place to create the definitions, since it's those behaviors which form the basis of how you evaluate an overall project.</p>
+<p>It should be understood that while I've defined only a small number of discrete categories, it is possible to describe almost any nuanced behavior as a mixture of the categories I've laid out. I suppose you could think of these categories as a basis that spans the whole vector space of possible developer behaviors.</p>
+<p><strong>Note:</strong> I'm just a student, and I'm really not sure what the &quot;correct&quot; way to use tools like this is (though I can make some guesses as to what the &quot;wrong&quot; way to use them is). In creating this model, I've attempted to define the behaviors descriptively rather than normatively, so that this model can't be criticized as only being useful for a particular viewpoint in the pro- or anti-LLM discussion. I'd like to hope I did a good job at staying neutral while still providing usefully descriptive definitions that allow critics to call out behaviors they see as problematic, and for advocates to effectively define their stances. Of course, neutrality is not a virtue for its own sake, I just felt that diplomacy would make this model more useful in discussions.</p>
+<h1>High-LLM</h1>
+<h2>Fully autonomous vibe coding</h2>
+<p><strong>Fully Autonomous Vibe Coding</strong> or simply <strong>Vibe Coding</strong> is when you use an agent like Claude Code or some other similar tool, which is able to make tool calls in order to read and edit files within a directory. You create a piece of software by sending a prompt that describes a program spec from the perspective of the user (as opposed to a spec that gets into the details of internal operation or implementation).</p>
+<p>As bugs or the need for new features crop up, you perform these updates by simply prompting the agent once more, describing the problem you are perceiving (if it's a bug), or asking it to add a new functionality.</p>
+<p>It should be understood that at this level, the developer is not really editing the code files in any meaningful way on their own. If the developer is actually a programmer themselves, they may be reading and partially understanding the code that's outputted to guide their subsequent prompts, but at the end of the day, their interactions with the LLM about the code are not all that deep and involved. It's very high-level stuff.</p>
+<h2>Human-planned vibe implementation</h2>
+<p><strong>Vibe Implementation</strong> is where a human plans the overall functionality for a piece of software, but has the LLM perform the implementation of those details. At the more human-led of the spectrum, that might look like a human creating a bunch of empty function definitions, with comments explaining what the function should do — and perhaps even comments providing a mockup of the implementation approach. On the more LLM-reliant end, this might look like a human describing a set of functions to the LLM (either as a prompt or in a <code>SPEC.md</code> file or something), and then asking it to create a program with those functions, and implement them all.</p>
+<p>This gives the human much more control over the process, and also prevents some of the most obvious cases of LLM-generated tech debt, since it contains any LLM ridiculousness to a single function (one would hope, anyways). Of course, it still leaves lots of room for weirdness to be introduced to your program within those function implementations. That could include the function not actually behaving properly (especially pernicious if it works <em>mostly</em> correctly, and so avoids detection), or if implementations are messy and unreadable. That's also not even getting into whether or not the code is well optimized to make efficient use of computing resources.</p>
+<h2>Vibe Coding Specification</h2>
+<p><strong>Vibe Specification</strong> or <strong>Vibe Definition</strong> is basically the inverse of Vibe Implementation — a human describes a program, asking an LLM tool to write a spec of some kind, which would include all the functions, and perhaps some basic comments of how the functions might generally operate. Then, the human would go in and implement each one.</p>
+<p>To me, this seems to be an inefficient use of LLMs, but to each their own.</p>
+<h1>Mid-LLM</h1>
+<h2>Human programming, occasionally assisted by LLM implementation</h2>
+<p>In this case, a human is mostly just writing code by hand, but occasionally, consults an LLM tool to write certain sections. In this case, the human isn't having the LLM write whole function implementations autonomously. Instead, the human is either consulting the LLM for small sections that they are struggling to work through, or else are asking the LLM for a better (by some metric) way to accomplish a task, and using that generated code in place of previously existing human code.</p>
+<p>This is the halfway point on the spectrum between Vibe Implementation and Programming By Hand (described below).</p>
+<h1>Low-LLM</h1>
+<h2>Rubber Ducking, Planning, Questioning</h2>
+<p><strong>LLM Advising</strong> is where you ask an LLM questions about your project or about the underlying technology you're interfacing with, but where the LLM outputs never make their way into your project (including code, specs, etc). You're using LLMs as essentially a research and understanding tool.</p>
+<p>This could look like a developer using an agentic tool like Claude Code which can read the codebase in order to ask the LLM questions (but not let the agent edit any files), or on a lower level, it could be them simply asking a chatbot high-level questions, without giving it access to the code of the project.</p>
+<h2>Programming By Hand</h2>
+<p><strong>Programming By Hand</strong> is where a human writes the code of a project without the assistance of an LLMs outputs to make it into the final project — that is, the human defines and implements the functions by themselves. This is the way all software development worked prior to the recent advent of LLM programming tools.</p>
+
+<hr class="plain">
+<a href="mailto:riverseeber12@gmail.com?subject=Blog Reply: Hierarchy of Vibe Coding" class="button"><button>Reply via Email!</button></a>
+<div style="float: right;"><a href="/blog/feed.xml"><img src="/images/feed.png" height=20em></img></a></div>
+<div style="text-align: center; text-indent: 0;"><a href="#top">Back to top</a></div>
+                </div>
+
+                <!-- POST BLOG CONTENT -->
+                <div id="postBlog">
+                    <!-- Panel stack -->
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- panelStack1, panelStack2, ..., panelStack20 -->
+                    
+                    
+                    
+                    <!-- Standard Order (queue) -->
+                    </div>
+            </main>
+
+        </div>
+
+        <!-- RIGHT -->
+        <div class="container" id="right">
+            <div class="panel" id="navbar">
+                    <h1>Navbar</h1>
+                    <ul>
+                        <li><a href="/"          >Home</a></li>
+                        <li><a href="/projects/" >Projects</a></li>
+                        <li><a href="/reading/"  >Reading</a></li>
+                        <li><a href="/interests/">Interests</a></li>
+                        <li><a href="/blog/"     >Blog</a></li>
+                        <li><a href="/follow-me/"     >Follow Me</a></li>
+                        <li><a href="/about/"    >About</a></li>
+                    </ul>
+            </div>
+            
+            <div class="panel" id="sidebarUpdates">
+                <h1>Updates:</h1>
+                <!-- This is the sidebar content that is "universal" on every single page -->
+                <div class="md-block"><p>I've updated the <a href="/follow-me/">Follow Me</a> page to be simpler, and added a <a href="/blog/newsletter/">newsletter</a> option to it.</p>
+</div>
+                <div class="badgeHolder">
+                    <a href="https://11ty.dev/" target="blank"><img src="/images/88x31/builtWith11ty_88x31.gif" alt="88x31: This site was built with eleventy (11ty.dev)" class="badge"></a>
+                    <a href="https://archlinux.org/" target="_blank"><img src="/images/88x31/stupidArchMeme_88x31.png" alt="88x31: I use Arch btw" class="badge"></a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
